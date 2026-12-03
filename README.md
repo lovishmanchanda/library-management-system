@@ -7,7 +7,7 @@
 <img src="https://img.shields.io/badge/Node.js-Express-339933?logo=node.js&logoColor=white" alt="Node.js and Express" />
 <img src="https://img.shields.io/badge/Database-MongoDB%20Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
 <img src="https://img.shields.io/badge/Auth-JWT%20%2B%20bcrypt-blue" alt="JWT and bcrypt" />
-<img src="https://img.shields.io/badge/Frontend-Vanilla%20JS-F7DF1E?logo=javascript&logoColor=black" alt="Vanilla JavaScript" />
+<img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black" alt="React and Vite" />
 
 <a href="https://atlas-room.onrender.com" target="_blank">
   <img src="https://img.shields.io/badge/Live%20Demo-atlas--room.onrender.com-red?style=for-the-badge" alt="Live demo" />
@@ -122,18 +122,18 @@ Ties go to the earlier request. The admin marks no-shows after a booking has sta
 
 ## Tech stack
 - **Backend:** Node.js, Express 4, Mongoose 8, MongoDB Atlas, `bcrypt`, `jsonwebtoken`, `dotenv`
-- **Frontend:** HTML, CSS and vanilla JavaScript (no framework, no build step), served by the Express app
+- **Frontend:** React 19 (JavaScript) with Vite, React Router, Context API, Axios and Tailwind CSS. The built files are served by the Express app
 - **API testing:** Postman collections in `postman/` (they work in Thunder Client too)
 
 ## Project structure
 
-The backend follows MVC. The frontend pages are the view.
+The backend follows MVC. The React app in `frontend/` is the view.
 
 ```
 .
 ├── backend/
 │   ├── server.js            # starts the server and waits for the database
-│   ├── app.js               # mounts the routes and serves ../frontend
+│   ├── app.js               # mounts the routes and serves the built React app (../frontend/dist)
 │   ├── config/db.js         # MongoDB connection
 │   ├── models/              # Mongoose models: user, resource, reservation, exam window, message, allocation run
 │   ├── controllers/         # request handling and rules
@@ -142,10 +142,17 @@ The backend follows MVC. The frontend pages are the view.
 │   ├── utils/               # priority score, allocation, seats, seat map layout, offers, waitlist, time checks
 │   └── scripts/             # room and demo data scripts, token helper
 ├── frontend/
-│   ├── *.html               # home, booking, my bookings, profile, login, sign up, admin, about
-│   ├── js/                  # api.js (all API calls), page scripts, seatGrid.js (seat map drawing)
-│   ├── css/
-│   └── images/
+│   ├── index.html           # the one page React runs in
+│   ├── public/              # favicon and images
+│   └── src/
+│       ├── main.jsx         # starts React with the router and the providers
+│       ├── App.jsx          # all routes of the site
+│       ├── api/             # the Axios instance (token, base address, 401 handling)
+│       ├── Context/         # AuthContext (login state) and ToastContext (notifications)
+│       ├── Components/      # header, footer, route guards, toast, buttons, fields, seat grid
+│       ├── Pages/           # one file per page, the admin tabs are in Pages/Admin
+│       ├── constants/       # labels and course lengths
+│       └── utils/           # date, booking and seat helpers
 ├── docs/
 │   └── api-reference.md     # every endpoint with request and response details
 └── postman/                 # 12 Postman collections
@@ -156,7 +163,7 @@ The backend follows MVC. The frontend pages are the view.
 ## Getting started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) 18 or newer
+- [Node.js](https://nodejs.org/) 20.19 or newer (22 is recommended, Vite 8 needs it)
 - A MongoDB database. A free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster works.
 
 ### 1. Clone and install
@@ -176,6 +183,7 @@ Copy `.env.example` to `.env` and fill it in:
 | `JWT_SECRET` | a long random secret that signs the tokens |
 | `LIBRARY_UTC_OFFSET_MINUTES` | time zone of the library in minutes from UTC (`330` for India) |
 | `OFFER_MINUTES` | how long an alternative offer stays open (default `60`) |
+| `CLIENT_ORIGIN` | development only: address of the React dev server (default `http://localhost:5173`) |
 
 A good `JWT_SECRET`:
 ```bash
@@ -183,11 +191,28 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
 ### 3. Run
+
+**While developing** run the backend and the frontend in two terminals:
 ```bash
-npm run dev      # with nodemon (restarts on changes)
-npm start        # plain node
+cd backend
+npm run dev      # API on http://localhost:3000 (nodemon restarts on changes)
 ```
-Open `http://localhost:3000`. The Express app serves the frontend and the API from the same address, so the frontend calls the API with the relative path `/api` (set in `frontend/js/api.js`).
+```bash
+cd frontend
+npm install
+npm run dev      # React app on http://localhost:5173
+```
+Open `http://localhost:5173`. The React app calls the API on port 3000 and the backend allows this address with CORS (`CLIENT_ORIGIN` in `.env` changes it).
+
+**As one app** (this is how it runs when deployed): build the frontend once and let Express serve it.
+```bash
+cd frontend
+npm install
+npm run build    # creates frontend/dist
+cd ../backend
+npm start        # site and API on http://localhost:3000
+```
+After the build the frontend calls the API with the relative path `/api`, so no address has to be set. To call another server, put `VITE_API_URL=https://your-server/api` in `frontend/.env` before the build (see `frontend/.env.example`).
 
 ### 4. Create an admin
 Sign up in the browser, then make that user an admin directly in the database (change `role` to `admin`, for example in the Atlas data browser). After that, that admin can change other roles through `PATCH /api/admin/users/:id`. Rooms are created by an admin in the Resources tab, or with the room script below.
@@ -247,9 +272,9 @@ curl -X POST https://atlas-room.onrender.com/api/auth/login \
 
 ## Deployment
 
-The backend serves the frontend, so one web service is enough. For Render:
+The backend serves the built React app, so one web service is enough. For Render:
 
-1. Create a **Web Service** from the repository. Root directory `backend`, build command `npm install`, start command `npm start`.
+1. Create a **Web Service** from the repository. Root directory `backend`, build command `npm install && cd ../frontend && npm install --include=dev && npm run build`, start command `npm start`. Set `NODE_VERSION` to `22`.
 2. Add the environment variables from the table above (Render sets `PORT` itself).
 3. In MongoDB Atlas, open **Network Access** and allow the address of the service (`0.0.0.0/0` for a hosted service whose address changes).
 
