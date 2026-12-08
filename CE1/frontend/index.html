@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Room — Priority Queue Library Reservation & Anti-Cheat Engine</title>
+  <meta name="description"
+    content="Hogwarts & Grand Library inspired reservation engine with interactive golden constellation line network canvas animation and high-impact room suites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+  <!-- Full-Screen Interactive Golden Constellation Canvas Animation -->
+  <canvas id="goldenConstellationCanvas" class="golden-constellation-bg"></canvas>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="14,3 25,9 14,15 3,9" fill="#E8C382" opacity="0.95" />
+          <polygon points="3,9 14,15 14,25 3,19" fill="#8C3A24" />
+          <polygon points="14,15 25,9 25,19 14,25" fill="#7D8B6A" />
+        </svg>
+        <div>
+          <span class="brand__name">ATLAS ROOM</span>
+          <span class="brand__tag">PRIORITY HOLD ENGINE</span>
+        </div>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Main Navigation">
+        <a href="booking.html" class="nav__link">RESERVE A SEAT</a>
+        <a href="myBooking.html" class="nav__link">MY BOOKINGS</a>
+        <a href="profile.html" class="nav__link">PROFILE</a>
+        <a href="admin.html" class="nav__link" id="navAdminBtn" style="display: none;">ADMIN</a>
+        <a href="login.html" class="nav__link" id="navLoginBtn">LOG IN</a>
+        <a href="sign_up.html" class="nav__link" id="navSignupBtn">SIGN UP</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="user-pill-display" title="Live priority weight calculated for current user">
+          <div class="user-pill-avatar" id="avatarLetter">T</div>
+          <div>
+            <span style="font-size: 10px; color: var(--text-muted); display: block; text-transform: uppercase;">Priority
+              Tier</span>
+            <span class="user-pill-score" id="headerScore">92 pts (Tier 1)</span>
+          </div>
+        </div>
+        <button class="btn btn--cream-pill" id="btnHeaderReserve">RESERVE A SEAT</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== SPLIT HERO WITH AMBIENT EVENING VIDEO & FLOATING WITCH.PNG ==================== -->
+    <section class="hero-split-section">
+      <!-- Ambient Looping Video Background for Hero Container -->
+      <video autoplay loop muted playsinline class="hero-bg-video-ambient">
+        <source src="images/first.mp4" type="video/mp4">
+      </video>
+
+      <!-- Floating Animated Witch Mascot Sticker (using images/witch.png) -->
+      <div class="floating-witch-sticker"
+        onclick="triggerToast('✨ The Library Sorceress grants you +12 Priority Streak Points!')">
+        <img src="images/witch.png" alt="Floating Academic Witch Mascot" class="floating-witch-img">
+      </div>
+
+      <div class="hero-content-z">
+        <div class="hero-badge-wrap">
+          <span class="badge badge--amber">FINAL-YEAR THESIS PRIORITY</span>
+          <span class="badge badge--live" style="margin-left: 8px;"><span class="live-pulse-dot"></span> Protocol
+            Active</span>
+        </div>
+        <h1 class="hero__heading"><span class="hero__heading-main">Find your corner.</span><br>Open your next <span
+            class="hero__heading-gradient">chapter.</span></h1>
+        <p class="hero__text">
+          Reserve a place among the shelves—whether you're reading deeply, meeting quietly, or writing toward tomorrow.
+          During exam weeks, our anti-cheat weighted queue prioritizes final-year and thesis students.
+        </p>
+
+        <!-- Quick Live Seat Finder Filter Bar in Hero -->
+        <div class="hero-search-box">
+          <div>
+            <span class="search-field-label">Target Wing</span>
+            <div class="search-info-box" id="heroSpaceSelect">Community Reading Room (North Wing)</div>
+          </div>
+          <div>
+            <span class="search-field-label">Time Window</span>
+            <div class="search-info-box" id="heroTimeSelect">Afternoon (12:30 — 16:30)</div>
+          </div>
+          <a href="myBooking.html" class="hero-arrow-btn" id="heroCta" title="View My Bookings" aria-label="View My Bookings" style="text-decoration: none;">
+            →
+          </a>
+        </div>
+
+        <div class="hero-stats-grid">
+          <div>
+            <span class="stat-item__num">12</span>
+            <span class="stat-item__label">Seats Open</span>
+          </div>
+          <div>
+            <span class="stat-item__num">92 pts</span>
+            <span class="stat-item__label">Your Score</span>
+          </div>
+          <div>
+            <span class="stat-item__num">0 Strikes</span>
+            <span class="stat-item__label">Clean Standing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right Ambient Video & Tour Trigger Card -->
+      <div class="hero-video-card hero-content-z">
+        <div class="hero-video-frame">
+          <video autoplay loop muted playsinline class="hero-video-element">
+            <source src="images/generate_the_video_in_evening.mp4" type="video/mp4">
+          </video>
+          <div class="hero-video-overlay"></div>
+
+          <button class="hero-play-tour-btn" onclick="openVideoTourModal()">
+            <div class="play-icon-triangle"></div>
+            <span>WATCH 3D ROOM TOUR (0:10)</span>
+          </button>
+        </div>
+
+        <div class="hero-video-card__footer">
+          <div>
+            <strong style="font-size: 13px; color: var(--cream); display: block;">Atlas Evening Reading Room</strong>
+            <span style="font-size: 11.5px; color: var(--text-muted);">High-definition ambient lighting & quiet seating
+              preview</span>
+          </div>
+          <span class="badge badge--live"><span class="live-pulse-dot"></span> 4K Ambient Video</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANIMATED WITCH MASCOT CARD (USING images/witch.png) ==================== -->
+    <section class="witch-mascot-card">
+      <div class="witch-card-media">
+        <img src="images/witch.png" alt="Library Academic Spellmistress Mascot" class="witch-img-animated">
+        <span class="witch-badge">✨ PRIORITY GUARDIAN</span>
+      </div>
+      <div>
+        <h3 class="witch-card-title">
+          The Academic Spellmistress
+          <span class="witch-sparkle-dot"></span>
+        </h3>
+        <p class="witch-card-desc">
+          Guarding quiet research alcoves and weaving anti-cheat protection spells. During peak study hours, thesis
+          students and researchers with upcoming defense dates earn automatic priority holds.
+        </p>
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <button class="btn btn--brick" onclick="openReservationModal('The quiet desk (Quiet Wing)')">
+            CLAIM A GUARDIAN HOLD →
+          </button>
+          <span style="font-size: 12px; color: var(--gold); font-weight: 700;">Zero No-Show Penalty Spell Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO SHOWCASE SECTION ==================== -->
+    <section class="bento-section" id="spaces">
+      <div class="availability-section__header" style="max-width: 100%;">
+        <div>
+          <p class="eyebrow">EXPLORE LIBRARY WINGS</p>
+          <h2 class="section-title">Designed for focus.</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-card--featured">
+          <div>
+            <span class="bento-card__tag">FEATURED SPACE</span>
+            <h3 class="bento-card__title">The Atlas Reading Room</h3>
+            <p class="bento-card__desc">A central haven designed with high ceilings, long oak tables, and dedicated
+              thesis research stations.</p>
+          </div>
+          <div class="bento-card__art">
+            <img src="images/atlas_library.jpg" alt="Atlas reading room" class="bento-card__img">
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-card__tag">QUIET WING</span>
+          <h3 class="bento-card__title">Quiet Desks</h3>
+          <p class="bento-card__desc">Individual window alcoves with zero-noise enforcement.</p>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-card__tag">MEDIA WING</span>
+          <h3 class="bento-card__title">Media Suites</h3>
+          <p class="bento-card__desc">Projector rooms for rehearsals, group work, and presentations.</p>
+        </div>
+
+        <div class="bento-card" style="grid-column: span 2;">
+          <span class="bento-card__tag">ARCHIVE LEVEL</span>
+          <h3 class="bento-card__title">Archive Reference Room</h3>
+          <p class="bento-card__desc">Surrounded by historical references, wide tables, and independent lighting for
+            intensive research.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRIORITY ENGINE CALCULATOR (HUD LAYOUT) ==================== -->
+    <section class="engine-simulator-section" id="engine">
+      <div class="engine-simulator-grid">
+        <div>
+          <p class="eyebrow">WEIGHTED QUEUE CONTROLLER</p>
+          <h2 class="simulator-title">How your score is calculated.</h2>
+          <p class="simulator-desc">
+            FCFS systems are easily gamed by bots. Atlas Room evaluates <strong>Role Urgency</strong>,
+            <strong>Time-to-Exam Proximity</strong>, and <strong>No-Show History</strong> to ensure library tables are
+            guaranteed to students with imminent defense dates.
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <span class="badge badge--live">Anti-Cheat Algorithm Active</span>
+            <span class="badge badge--cyan">Real-Time Bumping Protection</span>
+          </div>
+        </div>
+
+        <div class="controller-box">
+          <div class="control-row">
+            <label class="control-label" for="simRole">Your Academic Standing</label>
+            <select class="control-select" id="simRole">
+              <option value="45" selected>Final-Year / Thesis Student (+45 pts)</option>
+              <option value="30">Master's / Postgrad Researcher (+30 pts)</option>
+              <option value="20">Undergrad with Exam in 48h (+20 pts)</option>
+              <option value="10">General Student (+10 pts)</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label class="control-label" for="simExam">Exam Proximity Window</label>
+            <select class="control-select" id="simExam">
+              <option value="35" selected>Exam / Defense within 48 Hours (+35 pts)</option>
+              <option value="20">Exam within 7 Days (+20 pts)</option>
+              <option value="10">Assignment due in 2 weeks (+10 pts)</option>
+              <option value="0">Standard Term (+0 pts)</option>
+            </select>
+          </div>
+
+          <div class="gauge-display">
+            <div class="gauge-score-row">
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--gold);">Computed
+                Priority Score</span>
+              <span class="gauge-score-number" id="simScoreVal">92</span>
+            </div>
+            <div class="gauge-formula" id="simFormula">
+              Score = 45 (Role) + 35 (Exam Urgency) - 0 (0 Strikes × 15) + 12 (Check-in Bonus)
+            </div>
+          </div>
+
+          <div class="penalty-trigger-bar">
+            <div>
+              <strong style="color: #F5EDE0; font-size: 11.5px; text-transform: uppercase; display: block;">No-Show
+                Strikes</strong>
+              <span style="font-size: 11.5px; color: var(--text-muted);" id="simStrikesText">0 Strikes (-0 pts)</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn--outline"
+                style="padding: 5px 10px; font-size: 10.5px; border-color: var(--danger); color: #F5C9BD;"
+                id="btnAddStrike">+1 No-Show Strike</button>
+              <button class="btn btn--outline" style="padding: 5px 10px; font-size: 10.5px;"
+                id="btnResetStrikes">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REDESIGNED HOGWARTS GRAND LIBRARY ROOM SUITES ==================== -->
+    <section class="availability-section" id="rooms">
+      <div class="availability-section__header">
+        <div>
+          <p class="eyebrow">✨ HOGWARTS GRAND LIBRARY WINGS</p>
+          <h2 class="section-title">Room availability</h2>
+          <p class="section-desc">Four specialized study wings equipped with live capacity trackers, acoustic controls,
+            and priority holds.</p>
+        </div>
+
+        <div class="room-category-tabs">
+          <button class="category-tab active" onclick="filterRoomCards('all', this)">All Wings</button>
+          <button class="category-tab" onclick="filterRoomCards('quiet', this)">Quiet Pods</button>
+          <button class="category-tab" onclick="filterRoomCards('group', this)">Group & Media</button>
+        </div>
+      </div>
+
+      <div class="rooms-grid">
+
+        <!-- Card 1: The Long Table Room -->
+        <div class="room-card" data-category="group">
+          <div class="room-card__body">
+            <div>
+              <span class="room-card__tag">COMMUNITY READING ROOM · NORTH WING</span>
+              <h3 class="room-card__title">The long-table room</h3>
+              <p class="room-card__desc">A sunlit shared room with a long oak table, lounge seating, and space for
+                discussion or independent work.</p>
+
+              <div class="room-amenities-row">
+                <span class="amenity-chip">⚡ USB-C Outlets</span>
+                <span class="amenity-chip">☀️ Natural Light</span>
+                <span class="amenity-chip">👥 Shared Discussion</span>
+              </div>
+            </div>
+
+            <button class="btn btn--room-pill" onclick="window.location.href='booking.html?type=conference room'">
+              Reserve Seat <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <div class="room-card__media">
+            <img src="images/room_long_table.jpg" alt="The long-table room" class="room-card__img" loading="lazy">
+            <span class="room-card__capacity-chip">✨ 12 Seats Open</span>
+          </div>
+        </div>
+
+        <!-- Card 2: The Quiet Desk with Floating Character Cutout Sticker -->
+        <div class="room-card room-card--reverse" data-category="quiet">
+          <!-- Background-free Student Character Cutout Sticker -->
+          <img src="images/character-scene.png" alt="Student study character cutout" class="room-character-cutout">
+
+          <div class="room-card__media">
+            <img src="images/room_quiet_desk.jpg" alt="The quiet desk" class="room-card__img" loading="lazy">
+            <span class="room-card__capacity-chip">🕯️ 4 Pods Open</span>
+          </div>
+
+          <div class="room-card__body">
+            <div>
+              <span class="room-card__tag">SOLO STUDY · QUIET WING</span>
+              <h3 class="room-card__title">The quiet desk</h3>
+              <p class="room-card__desc">A calm desk by the windows for deep reading, focused writing, and uninterrupted
+                thesis work.</p>
+
+              <div class="room-amenities-row">
+                <span class="amenity-chip">🔇 Zero-Noise Zone</span>
+                <span class="amenity-chip">🎓 Thesis Priority</span>
+                <span class="amenity-chip">💡 Task Lighting</span>
+              </div>
+            </div>
+
+            <button class="btn btn--room-pill" onclick="window.location.href='booking.html?zone=Silent Zone'">
+              Reserve Pod <span class="arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: The Presentation Room -->
+        <div class="room-card" data-category="group">
+          <div class="room-card__body">
+            <div>
+              <span class="room-card__tag">PROJECTOR ROOM · MEDIA WING</span>
+              <h3 class="room-card__title">The presentation room</h3>
+              <p class="room-card__desc">A flexible room with a large screen, long table, and space for rehearsals,
+                seminars, or group work.</p>
+
+              <div class="room-amenities-row">
+                <span class="amenity-chip">📺 4K Display Board</span>
+                <span class="amenity-chip">🎙️ Seminar Audio</span>
+                <span class="amenity-chip">📊 Conference Desk</span>
+              </div>
+            </div>
+
+            <button class="btn btn--room-pill" onclick="window.location.href='booking.html?type=seminar hall'">
+              Reserve Media Suite <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <div class="room-card__media">
+            <img src="images/room_presentation.jpg" alt="The presentation room" class="room-card__img" loading="lazy">
+            <span class="room-card__capacity-chip">🔮 1 Suite Open</span>
+          </div>
+        </div>
+
+        <!-- Card 4: The Research Room -->
+        <div class="room-card room-card--reverse" data-category="quiet">
+          <div class="room-card__media">
+            <img src="images/room_research.jpg" alt="The research room" class="room-card__img" loading="lazy">
+            <span class="room-card__capacity-chip">📜 6 Archive Desks Open</span>
+          </div>
+
+          <div class="room-card__body">
+            <div>
+              <span class="room-card__tag">RESEARCH ROOM · ARCHIVE LEVEL</span>
+              <h3 class="room-card__title">The research room</h3>
+              <p class="room-card__desc">A quiet reference space surrounded by shelves, generous tables, and room to
+                spread out your sources.</p>
+
+              <div class="room-amenities-row">
+                <span class="amenity-chip">📚 Special Collections</span>
+                <span class="amenity-chip">📐 Extra Wide Tables</span>
+                <span class="amenity-chip">🔍 Archive Scanner</span>
+              </div>
+            </div>
+
+            <button class="btn btn--room-pill" onclick="window.location.href='booking.html?type=discussion_room'">
+              Reserve Research Desk <span class="arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== BEHIND THE DESK / ANTI-CHEAT SECTION ==================== -->
+    <section class="behind-the-desk-section" id="algorithm">
+      <div class="behind-the-desk-card">
+        <div class="desk-panel desk-panel--dark">
+          <span class="desk-panel__eyebrow">BEHIND THE DESK</span>
+          <h2 class="desk-panel__title">A library that<br>studies with you.</h2>
+          <p class="desk-panel__desc">Live availability, quiet rules, and room details—organized so your next study
+            session feels effortless.</p>
+        </div>
+
+        <div class="desk-panel desk-panel--cream">
+          <div class="feature-item">
+            <div class="feature-item__icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C3A24" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-item__title">Live availability</h3>
+              <p class="feature-item__text">No more double bookings or manual room checks.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-item__icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C3A24" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature-item__title">Rules with room to breathe</h3>
+              <p class="feature-item__text">Define every limit, buffer, permission, and opening hour once.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER WITH PORTAL OPTIONS ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <polygon points="14,3 25,9 14,15 3,9" fill="#E8C382" opacity="0.95" />
+              <polygon points="14,15 25,9 25,19 14,25" fill="#7D8B6A" />
+              <polygon points="3,9 14,15 14,25 3,19" fill="#8C3A24" />
+            </svg>
+            <span class="brand__name">ATLAS ROOM</span>
+          </div>
+          <p>An intelligent academic reservation network ensuring fair hold allocation, quiet zones, and thesis priority
+            during high-demand exam weeks.</p>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Spaces & Wings</h4>
+          <ul class="footer__links">
+            <li><a href="#spaces" class="footer__link">North Reading Wing</a></li>
+            <li><a href="#spaces" class="footer__link">Quiet Thesis Pods</a></li>
+            <li><a href="#spaces" class="footer__link">Media & Projector Suites</a></li>
+            <li><a href="#spaces" class="footer__link">Archive Research Tables</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">System Portals</h4>
+          <ul class="footer__links">
+            <li><a href="#engine" class="footer__link">Priority Queue Engine</a></li>
+            <li><a href="#algorithm" class="footer__link">Anti-Cheat Guidelines</a></li>
+            <li><a href="#rooms" class="footer__link">Floor Plan & Radar</a></li>
+            <li><a href="#" class="footer__link"
+                onclick="alert('Student ID Authentication Portal (Phase 2 JWT Login)')">Student Pass Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Phase 2 Architecture</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link"
+                onclick="alert('Express API Endpoint: POST /api/reservations (Server Priority Bumping)')">Express REST
+                API</a></li>
+            <li><a href="#" class="footer__link"
+                onclick="alert('MongoDB User & Hold Schema with noShowCount tracker')">MongoDB Schemas</a></li>
+            <li><a href="#" class="footer__link"
+                onclick="alert('Cron Cleanup: Releasing unverified holds after 15m')">Cron Hold Sweeper</a></li>
+            <li><a href="about.html" class="footer__link" style="color: var(--gold); font-weight: 700;">About Us & Our Team</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Atlas Reading Room. All rights reserved. • <a href="about.html" style="color: var(--gold); text-decoration: none;">About Us</a></span>
+        <span>Smart Academic Hold Algorithm v1.2</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONTACT / LIBRARIAN DESK MODAL ==================== -->
+  <dialog class="modal" id="reserveModal">
+    <div class="modal__content">
+      <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
+      <span class="eyebrow" style="color: var(--brick);">ATLAS ROOM DESK SUPPORT</span>
+      <h3 class="modal__title" id="modalRoomTitle">Contact Library Desk</h3>
+      <p class="modal__text">Have a question about room priority, guardian holds, or special accommodations? Send our librarians a message directly.</p>
+
+      <form class="modal__form" onsubmit="event.preventDefault(); handleModalSubmit();">
+        <label class="modal__label">Your Full Name
+          <input type="text" class="modal__select" id="contactName" placeholder="Enter your full name" required style="font-family: inherit;">
+        </label>
+
+        <label class="modal__label">Email Address
+          <input type="email" class="modal__select" id="contactEmail" placeholder="your.email@university.edu" required style="font-family: inherit;">
+        </label>
+
+        <label class="modal__label">Inquiry Subject
+          <select class="modal__select" id="contactSubject">
+            <option>Guardian Hold Request</option>
+            <option>Exam Period Priority Inquiry</option>
+            <option>General Library Desk Support</option>
+            <option>Special Accommodation Request</option>
+          </select>
+        </label>
+
+        <label class="modal__label">Message / Details
+          <textarea class="modal__select" id="contactMessage" rows="3" placeholder="Write your message here..." required style="height: auto; resize: vertical; font-family: inherit;"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn--brick" style="width: 100%; margin-top: 10px;">
+          SEND MESSAGE →
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ==================== 3D VIDEO TOUR DIALOG MODAL ==================== -->
+  <dialog class="modal modal--video" id="videoTourModal">
+    <div class="modal__content modal__content--video">
+      <button class="modal__close modal__close--light" id="videoModalClose" aria-label="Close">✕</button>
+      <span class="eyebrow" style="color: var(--gold);">3D VIRTUAL ARCHITECTURAL TOUR</span>
+      <h3 class="modal__title" style="color: var(--cream);">Atlas Reading Room Atmosphere</h3>
+      <p style="font-size: 13px; color: var(--cream-muted);">Experience the ambient lighting, acoustic noise dampening,
+        and seating arrangements in full resolution.</p>
+
+      <div class="video-modal-player">
+        <video controls playsinline class="modal-full-video-element" id="modalTourVideo">
+          <source src="images/rooms.mp4" type="video/mp4">
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    let roleBase = 45;
+    let examBoost = 35;
+    let simulatorStrikes = 0;
+    const streak = 12;
+
+    function computeScore() {
+      const penalty = simulatorStrikes * 15;
+      const raw = roleBase + examBoost - penalty + streak;
+      return Math.min(100, Math.max(0, raw));
+    }
+
+    function refreshSimulatorUI() {
+      const score = computeScore();
+      document.getElementById('simScoreVal').textContent = score;
+
+      const penalty = simulatorStrikes * 15;
+      document.getElementById('simFormula').textContent =
+        `Score = ${roleBase} (Role) + ${examBoost} (Exam Urgency) - ${penalty} (${simulatorStrikes} Strikes × 15) + ${streak} (Check-in Bonus)`;
+
+      document.getElementById('simStrikesText').textContent =
+        `${simulatorStrikes} Strikes (-${penalty} pts penalty)`;
+    }
+
+    /* FULL-SCREEN GOLDEN CONSTELLATION LINE NET ANIMATION CANVAS */
+    function initGoldenConstellationCanvas() {
+      const canvas = document.getElementById('goldenConstellationCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const nodes = [];
+      const nodeCount = 50;
+
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          radius: Math.random() * 2.5 + 1.5,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Update positions & draw nodes
+        nodes.forEach((node, i) => {
+          node.x += node.vx;
+          node.y += node.vy;
+          node.pulse += 0.03;
+
+          if (node.x < 0 || node.x > width) node.vx *= -1;
+          if (node.y < 0 || node.y > height) node.vy *= -1;
+
+          // Draw node glow dot
+          const glowRad = node.radius + Math.sin(node.pulse) * 1.2;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, Math.max(1, glowRad), 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(232, 195, 130, 0.85)';
+          ctx.shadowColor = 'rgba(232, 195, 130, 0.9)';
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Connect nearby nodes with golden lines
+          for (let j = i + 1; j < nodes.length; j++) {
+            const other = nodes[j];
+            const dx = other.x - node.x;
+            const dy = other.y - node.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 150) {
+              const alpha = (1 - dist / 150) * 0.38;
+              ctx.beginPath();
+              ctx.moveTo(node.x, node.y);
+              ctx.lineTo(other.x, other.y);
+              ctx.strokeStyle = `rgba(232, 195, 130, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initGoldenConstellationCanvas();
+    });
+    setTimeout(() => {
+      initGoldenConstellationCanvas();
+    }, 100);
+
+    /* Category Filter Logic for Room Cards */
+    window.filterRoomCards = function (category, btnElement) {
+      const tabs = document.querySelectorAll('.category-tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      const cards = document.querySelectorAll('.rooms-grid .room-card');
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          card.style.display = 'grid';
+          card.style.opacity = '1';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    };
+
+    document.getElementById('simRole').addEventListener('change', function () {
+      roleBase = parseInt(this.value, 10);
+      refreshSimulatorUI();
+    });
+
+    document.getElementById('simExam').addEventListener('change', function () {
+      examBoost = parseInt(this.value, 10);
+      refreshSimulatorUI();
+    });
+
+    document.getElementById('btnAddStrike').addEventListener('click', function () {
+      simulatorStrikes += 1;
+      refreshSimulatorUI();
+    });
+
+    document.getElementById('btnResetStrikes').addEventListener('click', function () {
+      simulatorStrikes = 0;
+      refreshSimulatorUI();
+    });
+
+    // Hero quick search handler
+    window.handleHeroSearch = function () {
+      const space = document.getElementById('heroSpaceSelect').value;
+      const time = document.getElementById('heroTimeSelect').value;
+      openReservationModal(space);
+      triggerToast(`Showing seat availability for ${space.split('(')[0]} (${time})`);
+    };
+
+    // Modal controls
+    const reserveModal = document.getElementById('reserveModal');
+    const modalClose = document.getElementById('modalClose');
+
+    window.openReservationModal = function (subjectName) {
+      const titleEl = document.getElementById('modalRoomTitle');
+      if (titleEl) {
+        titleEl.textContent = subjectName ? `Contact Desk: ${subjectName.split('(')[0]}` : 'Contact Library Desk';
+      }
+
+      let currentUser = null;
+      try {
+        currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      } catch (e) {}
+
+      if (currentUser) {
+        const nameEl = document.getElementById('contactName');
+        const emailEl = document.getElementById('contactEmail');
+        if (nameEl && currentUser.name) nameEl.value = currentUser.name;
+        if (emailEl && currentUser.email) emailEl.value = currentUser.email;
+      }
+
+      reserveModal.showModal();
+    };
+
+    document.getElementById('btnHeaderReserve').addEventListener('click', () => openReservationModal());
+    modalClose.addEventListener('click', () => reserveModal.close());
+
+    reserveModal.addEventListener('click', (e) => {
+      const rect = reserveModal.getBoundingClientRect();
+      if (!(rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width)) {
+        reserveModal.close();
+      }
+    });
+
+    // 3D Video Tour Modal Controls
+    const videoTourModal = document.getElementById('videoTourModal');
+    const videoModalClose = document.getElementById('videoModalClose');
+    const modalTourVideo = document.getElementById('modalTourVideo');
+
+    window.openVideoTourModal = function () {
+      if (modalTourVideo) {
+        modalTourVideo.currentTime = 0;
+        modalTourVideo.play().catch(() => { });
+      }
+      videoTourModal.showModal();
+    };
+
+    function closeVideoModal() {
+      if (modalTourVideo) {
+        modalTourVideo.pause();
+      }
+      videoTourModal.close();
+    }
+
+    videoModalClose.addEventListener('click', closeVideoModal);
+    videoTourModal.addEventListener('click', (e) => {
+      const rect = videoTourModal.getBoundingClientRect();
+      if (!(rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width)) {
+        closeVideoModal();
+      }
+    });
+
+    window.handleModalSubmit = function () {
+      const nameEl = document.getElementById('contactName');
+      const emailEl = document.getElementById('contactEmail');
+      const subjectEl = document.getElementById('contactSubject');
+      const messageEl = document.getElementById('contactMessage');
+
+      const name = nameEl?.value || 'Student';
+      const email = emailEl?.value || '';
+      const subject = subjectEl?.value || 'Guardian Hold Request';
+      const messageText = messageEl?.value || '';
+
+      let currentUser = null;
+      try {
+        currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      } catch (e) {}
+
+      const msgObj = {
+        id: "msg_" + Date.now(),
+        name: name,
+        email: email || currentUser?.email || 'N/A',
+        studentId: currentUser?.studentId || '2410805305',
+        department: currentUser?.department || 'Computer Science & Engineering',
+        semester: currentUser?.semester ? `Sem ${currentUser.semester}` : 'Sem 5',
+        role: currentUser?.role || 'student',
+        subject: subject,
+        message: messageText,
+        timestamp: new Date().toLocaleString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }),
+        status: 'unread'
+      };
+
+      // Save to localStorage so admin panel can access immediately
+      try {
+        const existing = JSON.parse(localStorage.getItem('guardianMessages') || '[]');
+        existing.unshift(msgObj);
+        localStorage.setItem('guardianMessages', JSON.stringify(existing));
+      } catch (e) {}
+
+      // Attempt async POST to db.json json-server endpoint if server running
+      fetch('http://localhost:3000/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(msgObj)
+      }).catch(() => {});
+
+      if (messageEl) messageEl.value = '';
+      reserveModal.close();
+      triggerToast(`✓ Thank you ${name}! Your Guardian hold message has been dispatched to the Admin Panel.`);
+    };
+
+    function triggerToast(text) {
+      const container = document.getElementById('toastBox');
+      const t = document.createElement('div');
+      t.className = 'toast-msg';
+      t.textContent = text;
+      container.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transition = 'opacity 0.3s';
+        setTimeout(() => t.remove(), 300);
+      }, 3200);
+    }
+
+    refreshSimulatorUI();
+  </script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
