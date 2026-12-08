@@ -1,4 +1,4 @@
-// seedDemoRequests.js => the presentation requests (Phase 4): about 100 requests from 26 Oct to 8 Nov 2026
+// seedDemoRequests.js => the presentation requests (Phase 4): about 100 requests from 14 Dec to 27 Dec 2026
 //
 // node scripts/seedDemoRequests.js             => dry run, only counts what it would do
 // node scripts/seedDemoRequests.js --confirm   => really does it (the server must be running: npm run dev)
@@ -6,8 +6,8 @@
 // Run seedRooms.js and seedDemoUsers.js first. The script books like real users do (it logs in as each person and
 // calls the real API), and it asks the admin to run the allocation for the days that are already allocated.
 // So every status you see (confirmed with seats, unallocated, offers, waitlist, cancelled, no-show) comes from the real rules.
-//   26 Oct to 3 Nov: the allocation is run. Two days have a crowded Interview Room (offers, waitlist, an automatic promotion)
-//   4 Nov to 8 Nov : only pending requests, so you can press "Run allocation" yourself in the presentation
+//   14 Dec to 22 Dec: the allocation is run. Two days have a crowded Interview Room (offers, waitlist, an automatic promotion)
+//   23 Dec to 27 Dec: only pending requests, so you can press "Run allocation" yourself in the presentation
 // Everything it creates is marked with the demo text in legacyId. removeDemoData.js deletes it again.
 const mongoose = require("mongoose")
 const {connection} = require("../config/db")
@@ -15,8 +15,8 @@ const {Reservation} = require("../models/reservationModel")
 const {callApi, login, checkServer, DEMO_MARK} = require("./demoApi")
 const {DEMO_PASSWORD, emailOf} = require("./demoUsersList")
 
-const FIRST_DAY = "2026-10-26" // a Monday. Day 0 is this date, day 1 the next one ...
-const LAST_ALLOCATED_DAY = 8   // days 0 to 8 (26 Oct to 3 Nov) get an allocation run, days 9 to 13 stay pending
+const FIRST_DAY = "2026-12-14" // a Monday. Day 0 is this date, day 1 the next one ...
+const LAST_ALLOCATED_DAY = 8   // days 0 to 8 (14 Dec to 22 Dec) get an allocation run, days 9 to 13 stay pending
 
 // the short names of the rooms used in the table below
 const ROOMS = {
@@ -149,14 +149,14 @@ const REQUESTS = [
 
 // ---- small helpers ----
 
-// the date of a day number: day 0 is 2026-10-26
+// the date of a day number: day 0 is 2026-12-14
 const dateOf = (day) => {
     const date = new Date(FIRST_DAY + "T00:00:00Z")
     date.setUTCDate(date.getUTCDate() + day)
     return date.toISOString().slice(0, 10)
 }
 
-// the library time right now (India, UTC+5:30) as text like "2026-10-26T14:30:00.000Z"
+// the library time right now (India, UTC+5:30) as text like "2026-12-14T14:30:00.000Z"
 const libraryNow = () => {
     return new Date(Date.now() + 330 * 60 * 1000).toISOString()
 }
@@ -244,7 +244,7 @@ const statusOf = async (tag) => {
     return reservation ? reservation.status : "missing"
 }
 
-// 27 Oct: the Interview Room has 6 seats and 8 people want it. Two requests have no room left.
+// 15 Dec: the Interview Room has 6 seats and 8 people want it. Two requests have no room left.
 // Pooja's group accepts the offer for the Collaboration Hall. Meera rejects the offer and joins the waitlist.
 // Then Arjun cancels his seat and Meera is confirmed from the waitlist.
 const afterRunDay1 = async () => {
@@ -259,7 +259,7 @@ const afterRunDay1 = async () => {
     await answer("arjun", "DELETE", "/reservations/" + ids["A-arjun"], "Arjun cancelling")
 }
 
-// 31 Oct: the Interview Room is full again. Pooja's group keeps an open offer. Meera rejects hers and waits in the queue.
+// 19 Dec: the Interview Room is full again. Pooja's group keeps an open offer. Meera rejects hers and waits in the queue.
 const afterRunDay5 = async () => {
     console.log("   story: one open offer and a waitlisted request")
     if (await statusOf("B-meera") === "unallocated") {
