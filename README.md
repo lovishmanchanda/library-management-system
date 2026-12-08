@@ -255,7 +255,7 @@ The scripts in `CE2/scripts` fill an empty database with a realistic library. Ea
 | `node scripts/removeDemoData.js` | removes the demo users and their bookings again (rooms stay) |
 | `node scripts/makeToken.js admin` | prints a test token for a role (for Postman or Thunder Client) |
 
-The order is rooms, users, requests. The dates are fixed in the scripts (the two weeks start on Monday 26 Oct 2026, `FIRST_DAY` in `seedDemoRequests.js`), and the library does not accept bookings in the past, so move `FIRST_DAY` (and the mid semester window in `seedDemoUsers.js`) to upcoming dates before you run them later, and check the dry run first.
+The order is rooms, users, requests. The dates are fixed in the scripts (the two weeks start on Monday 14 Dec 2026, `FIRST_DAY` in `seedDemoRequests.js`), and the library does not accept bookings in the past, so move `FIRST_DAY` (and the mid semester window in `seedDemoUsers.js`) to upcoming dates before you run them later, and check the dry run first.
 
 Everything the demo scripts create is marked, so `removeDemoData.js` deletes exactly that. The demo accounts and their shared password are defined in `CE2/scripts/demoUsersList.js` and `CE2/scripts/demoApi.js`.
 

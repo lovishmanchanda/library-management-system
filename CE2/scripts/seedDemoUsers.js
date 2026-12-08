@@ -4,9 +4,9 @@
 // node scripts/seedDemoUsers.js --confirm   => really does it (the server must be running: npm run dev)
 //
 // 1. creates the demo users of demoUsersList.js (they sign up through the real API, two of them become faculty)
-// 2. gives the old exam windows their kind (mid semester, end semester, other) and adds a mid semester window for 2 to 6 Nov
+// 2. gives the old exam windows their kind (mid semester, end semester, other) and adds a mid semester window for 21 to 25 Dec
 // 3. gives some demo users old no-shows, so their reliability scores are different
-// 4. adds 4 guardian messages
+// 4. adds 4 messages to the library desk
 // Run seedDemoRequests.js after this one. Everything it creates is marked with the demo text in legacyId.
 // removeDemoData.js deletes it again.
 const mongoose = require("mongoose")
@@ -27,14 +27,14 @@ const OLD_WINDOWS = [
     {title: "Practical & Viva Examinations", kind: "other"}
 ]
 
-// the new window of the presentation: the requests for mid semester exams of 2 to 6 Nov need it
-const DEMO_WINDOW = {title: "Mid-Semester Examinations - Even Semester", startDate: "2026-11-02", endDate: "2026-11-06", kind: "mid_semester_exam"}
+// the new window of the presentation: the requests for mid semester exams of 21 to 25 Dec need it
+const DEMO_WINDOW = {title: "Mid-Semester Examinations - Even Semester", startDate: "2026-12-21", endDate: "2026-12-25", kind: "mid_semester_exam"}
 
-// the guardian messages (who writes, subject, text)
+// the messages to the library desk (who writes, subject, text)
 const MESSAGES = [
     {who: "ananya", subject: "Exam Period Priority Inquiry", message: "Will the Interview Room stay free for placement interviews during the exam week?"},
     {who: "sneha", subject: "Seat Map Question", message: "Can we choose seats next to each other for a group of 4 in the Central Reading Hall?"},
-    {who: "arjun", subject: "Guardian Hold Request", message: "Please keep two seats in the Silent Study Hall for my project partners on 30 Oct."},
+    {who: "arjun", subject: "Seat Hold Request", message: "Please keep two seats in the Silent Study Hall for my project partners on 18 Dec."},
     {who: "harsh", subject: "Waitlist Question", message: "I am on the waitlist for the Interview Room. How long does it usually take to move up?"}
 ]
 

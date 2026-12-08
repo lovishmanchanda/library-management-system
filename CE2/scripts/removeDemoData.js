@@ -5,7 +5,7 @@
 //
 // Only rows marked with the demo text in legacyId are deleted (see demoApi.js), plus:
 //  - every request of a demo user, and
-//  - the allocation runs of the demo days (26 Oct 2026 to 8 Nov 2026).
+//  - the allocation runs of the demo days (14 Dec 2026 to 27 Dec 2026).
 // The rooms (seedRooms.js) and the real users and bookings are NOT touched.
 const mongoose = require("mongoose")
 const {connection} = require("../config/db")
@@ -16,8 +16,8 @@ const {ExamWindow} = require("../models/examWindowModel")
 const {AllocationRun} = require("../models/allocationRunModel")
 const {DEMO_MARK} = require("./demoApi")
 
-const FIRST_DEMO_DAY = "2026-10-26"
-const LAST_DEMO_DAY = "2026-11-08"
+const FIRST_DEMO_DAY = "2026-12-14"
+const LAST_DEMO_DAY = "2026-12-27"
 
 const run = async () => {
     try {
