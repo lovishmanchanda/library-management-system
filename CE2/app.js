@@ -40,8 +40,8 @@ app.use("/api/exam-windows", examWindowRoutes)
 app.use("/api/messages", messageRoutes)
 app.use("/api/recommendations", recommendRoutes)
 
-// the built React app (frontend/dist, made by npm run build) is served as static files
-const distFolder = path.join(__dirname, "..", "frontend", "dist")
+// the built React app (FE/dist, made by npm run build) is served as static files
+const distFolder = path.join(__dirname, "..", "FE", "dist")
 app.use(express.static(distFolder))
 
 // every other address gets index.html and React Router shows the right page (e.g. a refresh on /my-bookings)
