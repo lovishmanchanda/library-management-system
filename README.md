@@ -24,6 +24,7 @@ The live demo may take about 30 seconds to wake up on its first request.
 ---
 
 ## Table of Contents
+- [Repository structure](#repository-structure)
 - [How it works](#how-it-works)
 - [1. Accounts and access](#1-accounts-and-access)
 - [2. Rooms, requests and allocation](#2-rooms-requests-and-allocation)
@@ -38,6 +39,26 @@ The live demo may take about 30 seconds to wake up on its first request.
 - [Deployment](#deployment)
 - [Limits](#limits)
 - [Contributing](#contributing)
+
+---
+
+## Repository structure
+
+The repository has three folders, one for each part of the course project.
+
+| Folder | What it is |
+|---|---|
+| [`CE1`](CE1) | the first project: HTML, CSS and JavaScript pages, with `json-server` and `db.json` as the data store |
+| [`CE2`](CE2) | the backend project: Express and MongoDB with the MVC structure, every API endpoint and the API reference |
+| [`FE`](FE) | the React frontend: the pages of CE1 converted to React, working with the backend of CE2 |
+
+Run CE1 on its own (it needs only Node.js):
+```bash
+cd CE1
+npm install
+npx json-server db.json      # data on http://localhost:3000
+```
+Then open `CE1/frontend/index.html` in the browser (or serve the `frontend` folder with Live Server). CE2 and FE are described in "Getting started" below.
 
 ---
 
@@ -123,39 +144,42 @@ Ties go to the earlier request. The admin marks no-shows after a booking has sta
 ## Tech stack
 - **Backend:** Node.js, Express 4, Mongoose 8, MongoDB Atlas, `bcrypt`, `jsonwebtoken`, `dotenv`
 - **Frontend:** React 19 (JavaScript) with Vite, React Router, Context API, Axios and Tailwind CSS. The built files are served by the Express app
-- **API testing:** Postman collections in `postman/` (they work in Thunder Client too)
+- **API testing:** by hand with Postman or Thunder Client (see `CE2/docs/api-reference.md`)
 
 ## Project structure
 
-The backend follows MVC. The React app in `frontend/` is the view.
+The backend in `CE2` follows MVC. The React app in `FE` is the view. `CE1` is the first project with plain HTML, CSS and JavaScript.
 
 ```
 .
-├── backend/
+├── CE1/                     # first project: HTML, CSS, JavaScript and json-server
+│   ├── frontend/            # the pages (html), css, js and images
+│   ├── db.json              # the data store of json-server
+│   └── package.json
+├── CE2/                     # backend project (MVC)
 │   ├── server.js            # starts the server and waits for the database
-│   ├── app.js               # mounts the routes and serves the built React app (../frontend/dist)
+│   ├── app.js               # mounts the routes and serves the built React app (../FE/dist)
 │   ├── config/db.js         # MongoDB connection
 │   ├── models/              # Mongoose models: user, resource, reservation, exam window, message, allocation run
 │   ├── controllers/         # request handling and rules
 │   ├── Routes/              # one route file per area, with the access level of each route
 │   ├── middleware/          # verifyToken, requireRole, error handlers
 │   ├── utils/               # priority score, allocation, seats, seat map layout, offers, waitlist, time checks
-│   └── scripts/             # room and demo data scripts, token helper
-├── frontend/
-│   ├── index.html           # the one page React runs in
-│   ├── public/              # favicon and images
-│   └── src/
-│       ├── main.jsx         # starts React with the router and the providers
-│       ├── App.jsx          # all routes of the site
-│       ├── api/             # the Axios instance (token, base address, 401 handling)
-│       ├── Context/         # AuthContext (login state) and ToastContext (notifications)
-│       ├── Components/      # header, footer, route guards, toast, buttons, fields, seat grid
-│       ├── Pages/           # one file per page, the admin tabs are in Pages/Admin
-│       ├── constants/       # labels and course lengths
-│       └── utils/           # date, booking and seat helpers
-├── docs/
-│   └── api-reference.md     # every endpoint with request and response details
-└── postman/                 # 12 Postman collections
+│   ├── scripts/             # room and demo data scripts, token helper
+│   └── docs/
+│       └── api-reference.md # every endpoint with request and response details
+└── FE/                      # React frontend
+    ├── index.html           # the one page React runs in
+    ├── public/              # favicon
+    └── src/
+        ├── main.jsx         # starts React with the router and the providers
+        ├── App.jsx          # all routes of the site
+        ├── api/             # the Axios instance (token, base address, 401 handling)
+        ├── Context/         # AuthContext (login state) and ToastContext (notifications)
+        ├── Components/      # header, footer, route guards, toast, buttons, fields, seat plan
+        ├── Pages/           # one file per page, the admin tabs are in Pages/Admin
+        ├── constants/       # labels, course lengths, room data
+        └── utils/           # date, booking and seat helpers
 ```
 
 ---
@@ -169,7 +193,7 @@ The backend follows MVC. The React app in `frontend/` is the view.
 ### 1. Clone and install
 ```bash
 git clone https://github.com/lovishmanchanda/library-management-system.git
-cd library-management-system/backend
+cd library-management-system/CE2
 npm install
 ```
 
@@ -194,11 +218,11 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 
 **While developing** run the backend and the frontend in two terminals:
 ```bash
-cd backend
+cd CE2
 npm run dev      # API on http://localhost:3000 (nodemon restarts on changes)
 ```
 ```bash
-cd frontend
+cd FE
 npm install
 npm run dev      # React app on http://localhost:5173
 ```
@@ -206,13 +230,13 @@ Open `http://localhost:5173`. The React app calls the API on port 3000 and the b
 
 **As one app** (this is how it runs when deployed): build the frontend once and let Express serve it.
 ```bash
-cd frontend
+cd FE
 npm install
-npm run build    # creates frontend/dist
-cd ../backend
+npm run build    # creates FE/dist
+cd ../CE2
 npm start        # site and API on http://localhost:3000
 ```
-After the build the frontend calls the API with the relative path `/api`, so no address has to be set. To call another server, put `VITE_API_URL=https://your-server/api` in `frontend/.env` before the build (see `frontend/.env.example`).
+After the build the frontend calls the API with the relative path `/api`, so no address has to be set. To call another server, put `VITE_API_URL=https://your-server/api` in `FE/.env` before the build (see `FE/.env.example`).
 
 ### 4. Create an admin
 Sign up in the browser, then make that user an admin directly in the database (change `role` to `admin`, for example in the Atlas data browser). After that, that admin can change other roles through `PATCH /api/admin/users/:id`. Rooms are created by an admin in the Resources tab, or with the room script below.
@@ -221,7 +245,7 @@ Sign up in the browser, then make that user an admin directly in the database (c
 
 ## Demo data
 
-The scripts in `backend/scripts` fill an empty database with a realistic library. Each one prints what it would do and writes only when you add `--confirm`. Run them from the `backend` folder.
+The scripts in `CE2/scripts` fill an empty database with a realistic library. Each one prints what it would do and writes only when you add `--confirm`. Run them from the `CE2` folder.
 
 | Script | What it does |
 |---|---|
@@ -229,36 +253,17 @@ The scripts in `backend/scripts` fill an empty database with a realistic library
 | `node scripts/seedDemoUsers.js` | creates demo students and faculty (through the real sign-up route, so the server must be running), exam windows and sample messages |
 | `node scripts/seedDemoRequests.js` | (server running) books about 100 requests for a two-week period through the real API: allocation runs, offers, waitlist, cancellations and no-shows. The last days stay pending so you can press "Run allocation" yourself |
 | `node scripts/removeDemoData.js` | removes the demo users and their bookings again (rooms stay) |
-| `node scripts/makeToken.js admin` | prints a test token for a role (for Postman) |
+| `node scripts/makeToken.js admin` | prints a test token for a role (for Postman or Thunder Client) |
 
 The order is rooms, users, requests. The dates are fixed in the scripts (the two weeks start on Monday 26 Oct 2026, `FIRST_DAY` in `seedDemoRequests.js`), and the library does not accept bookings in the past, so move `FIRST_DAY` (and the mid semester window in `seedDemoUsers.js`) to upcoming dates before you run them later, and check the dry run first.
 
-Everything the demo scripts create is marked, so `removeDemoData.js` deletes exactly that. The demo accounts and their shared password are defined in `backend/scripts/demoUsersList.js` and `backend/scripts/demoApi.js`.
+Everything the demo scripts create is marked, so `removeDemoData.js` deletes exactly that. The demo accounts and their shared password are defined in `CE2/scripts/demoUsersList.js` and `CE2/scripts/demoApi.js`.
 
 ---
 
 ## Testing the API
 
-Every endpoint is described in [`docs/api-reference.md`](docs/api-reference.md).
-
-**Postman collections** (`postman/`), each with tests and a `baseUrl` variable:
-
-| File | Covers |
-|---|---|
-| `01_auth_users` | sign up, log in, profile, users, suspension |
-| `02_resources_reservations` | rooms, availability, requests |
-| `03_admin_exam_messages` | admin booking actions, exam windows, messages |
-| `04_priority_allocation` | purposes, tiers and priority ranking |
-| `05_group_reservations` | groups |
-| `06_admin_allocation` | allocation runs |
-| `07_offers_recommendations` | alternative offers, recommendations |
-| `08_waitlist_reservations` | waitlist (student side) |
-| `09_admin_offers_waitlist` | offers and waitlist (admin side) |
-| `10_seat_assignment` | seat assignment and seat map |
-| `11_seat_wishes` | seat wishes |
-| `12_seat_maps_resources` | seat maps in rooms |
-
-Set `baseUrl` to `http://localhost:3000/api` or `https://atlas-room.onrender.com/api`. The collections create their own test data and remove most of it again.
+Every endpoint is described in [`CE2/docs/api-reference.md`](CE2/docs/api-reference.md).
 
 **By hand** (Postman, Thunder Client or curl): log in, copy the token, and send it in the `Authorization: Bearer <token>` header.
 
@@ -274,7 +279,7 @@ curl -X POST https://atlas-room.onrender.com/api/auth/login \
 
 The backend serves the built React app, so one web service is enough. For Render:
 
-1. Create a **Web Service** from the repository. Root directory `backend`, build command `npm install && cd ../frontend && npm install --include=dev && npm run build`, start command `npm start`. Set `NODE_VERSION` to `22`.
+1. Create a **Web Service** from the repository. Root directory `CE2`, build command `npm install && cd ../FE && npm install --include=dev && npm run build`, start command `npm start`. Set `NODE_VERSION` to `22`.
 2. Add the environment variables from the table above (Render sets `PORT` itself).
 3. In MongoDB Atlas, open **Network Access** and allow the address of the service (`0.0.0.0/0` for a hosted service whose address changes).
 
