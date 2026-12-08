@@ -50,8 +50,19 @@ const LoginPage = () => {
   }
 
   return (
-    <AuthCard title="Welcome back" subtitle="Log in to reserve rooms and seats.">
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <AuthCard
+      title="Welcome back"
+      subtitle="Log in to reserve rooms and seats."
+      footer={
+        <>
+          New here?{" "}
+          <Link to="/signup" className="font-semibold text-brand hover:underline">
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <InputField
           label="Email address"
           name="email"
@@ -69,17 +80,10 @@ const LoginPage = () => {
           placeholder="Your password"
           error={errors.password}
         />
-        <Button type="submit" loading={loading} className="w-full">
+        <Button type="submit" loading={loading} className="w-full py-3!">
           {loading ? "Logging in..." : "Log in"}
         </Button>
       </form>
-
-      <p className="mt-6 text-sm text-muted">
-        New here?{" "}
-        <Link to="/signup" className="font-semibold text-brand hover:underline">
-          Create an account
-        </Link>
-      </p>
     </AuthCard>
   )
 }

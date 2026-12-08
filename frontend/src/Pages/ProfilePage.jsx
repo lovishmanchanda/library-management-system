@@ -9,6 +9,7 @@ import Badge from "../Components/Badge"
 import Button from "../Components/Button"
 import PageState from "../Components/PageState"
 import InfoRow from "../Components/InfoRow"
+import Icon from "../Components/Icon"
 
 const ProfilePage = () => {
   const { logout, updateUser } = useContext(AuthContext)
@@ -78,7 +79,10 @@ const ProfilePage = () => {
 
         <div className="space-y-6 lg:col-span-2">
           <Card>
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand">Academic details</p>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
+              <Icon name="book" size={16} />
+              Your studies
+            </p>
             <div className="mt-2">
               {profile.studentId && <InfoRow label="Student ID" value={profile.studentId} />}
               {profile.course && <InfoRow label="Course" value={profile.course} />}
@@ -88,7 +92,10 @@ const ProfilePage = () => {
           </Card>
 
           <Card>
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand">Account and priority</p>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
+              <Icon name="star" size={16} />
+              Standing and score
+            </p>
             <div className="mt-2">
               <InfoRow label="Email address" value={profile.email} />
               <InfoRow label="No-show strikes" value={(profile.noShowCount || 0) + " strikes"} />
@@ -116,9 +123,9 @@ const ProfilePage = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <p className="text-xs font-semibold uppercase tracking-widest text-brand">Account</p>
-      <h1 className="mt-1 text-3xl font-bold">Member profile</h1>
-      <p className="mt-2 max-w-xl text-sm text-muted">Your details, your no-show strikes and your priority score.</p>
+      <p className="text-xs font-semibold uppercase tracking-widest text-brand">Member</p>
+      <h1 className="mt-1 text-3xl font-bold">Your library card</h1>
+      <p className="mt-2 max-w-xl text-sm text-muted">Who you are in the library, and how your requests are ranked.</p>
 
       <div className="mt-8">
         <PageState loading={loading} error={error} onRetry={handleRetry}>

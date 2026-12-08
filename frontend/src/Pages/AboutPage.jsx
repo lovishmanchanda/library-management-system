@@ -1,7 +1,9 @@
+import Icon from "../Components/Icon"
+
 const team = [
   {
     letter: "J",
-    name: "Jasandeep Singh",
+    name: "Jasandeep",
     role: "Rooms, bookings and the booking screens",
     text: "Built the resources and reservations part of the API, and the pages where students request rooms, pick seats and follow their bookings.",
     tags: ["Resources", "Reservations", "Seat picker"],
@@ -24,17 +26,17 @@ const team = [
 
 const principles = [
   {
-    number: "01",
+    icon: "book",
     title: "Purpose comes first",
     text: "A job interview or an exam is placed before general study. Inside the same purpose, the priority score decides.",
   },
   {
-    number: "02",
+    icon: "clock",
     title: "Reliability is rewarded",
     text: "Every no-show in the last 90 days lowers the reliability part of the score, so students who come keep their place.",
   },
   {
-    number: "03",
+    icon: "users",
     title: "Groups stay together",
     text: "A group is never split. If it does not fit, the group gets one alternative room or can wait on the waitlist.",
   },
@@ -81,8 +83,10 @@ const AboutPage = () => {
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {principles.map((principle) => (
-            <div key={principle.number} className="rounded-2xl bg-blush p-6">
-              <p className="font-mono text-xs text-brand">{principle.number}</p>
+            <div key={principle.title} className="rounded-2xl bg-blush p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand">
+                <Icon name={principle.icon} size={22} />
+              </span>
               <h3 className="mt-2 text-lg font-bold">{principle.title}</h3>
               <p className="mt-2 text-sm text-muted">{principle.text}</p>
             </div>
