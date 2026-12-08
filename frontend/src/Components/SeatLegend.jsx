@@ -8,13 +8,13 @@ const SeatLegend = ({ showEmpty = false }) => {
         </span>
       )}
       <span className="flex items-center gap-1.5">
-        <span className="h-4 w-4 rounded border border-line bg-white"></span> Available
+        <span className="h-4 w-4 rounded-t-lg rounded-b-sm border border-line bg-cream"></span> Available
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="h-4 w-4 rounded border border-ink bg-ink"></span> Taken
+        <span className="h-4 w-4 rounded-t-lg rounded-b-sm border border-ink bg-ink"></span> Taken
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="h-4 w-4 rounded border border-ink bg-peach"></span> Selected
+        <span className="h-4 w-4 rounded-t-lg rounded-b-sm border border-ink bg-peach"></span> Selected
       </span>
     </div>
   )

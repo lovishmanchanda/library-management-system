@@ -1,6 +1,6 @@
 const cellStyles = {
   empty: "border border-dashed border-line",
-  free: "border border-line bg-white hover:border-brand",
+  free: "border border-line bg-cream hover:border-brand",
   taken: "border border-ink bg-ink text-white/60 cursor-not-allowed",
   chosen: "border border-ink bg-peach",
 }

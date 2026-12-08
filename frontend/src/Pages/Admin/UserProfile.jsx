@@ -112,7 +112,7 @@ const UserProfile = ({ user, onUserChange }) => {
         </Card>
       </div>
 
-      <h3 className="mt-8 text-lg font-bold">Booking history</h3>
+      <h3 className="mt-8 text-lg font-bold">Past requests</h3>
       <div className="mt-4">
         <UserHistory userId={user.id} />
       </div>

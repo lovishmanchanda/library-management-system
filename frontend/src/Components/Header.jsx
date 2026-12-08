@@ -53,11 +53,11 @@ const Header = () => {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          <NavLink to="/" end className={linkStyle}>
-            Home
-          </NavLink>
           {user && (
             <>
+              <NavLink to="/" end className={linkStyle}>
+                Home
+              </NavLink>
               <NavLink to="/booking" className={linkStyle}>
                 Reserve a seat
               </NavLink>
@@ -74,9 +74,6 @@ const Header = () => {
               Admin
             </NavLink>
           )}
-          <NavLink to="/about" className={linkStyle}>
-            About
-          </NavLink>
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
@@ -130,11 +127,11 @@ const Header = () => {
       {menuOpen && (
         <div className="border-t border-line bg-paper px-4 pb-4 md:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-1 py-3">
-            <NavLink to="/" end className={linkStyle} onClick={closeMenu}>
-              Home
-            </NavLink>
             {user && (
               <>
+                <NavLink to="/" end className={linkStyle} onClick={closeMenu}>
+                  Home
+                </NavLink>
                 <NavLink to="/booking" className={linkStyle} onClick={closeMenu}>
                   Reserve a seat
                 </NavLink>
@@ -151,9 +148,6 @@ const Header = () => {
                 Admin
               </NavLink>
             )}
-            <NavLink to="/about" className={linkStyle} onClick={closeMenu}>
-              About
-            </NavLink>
           </nav>
 
           {user ? (

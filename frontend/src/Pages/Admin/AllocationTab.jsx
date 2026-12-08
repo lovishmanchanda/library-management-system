@@ -64,7 +64,7 @@ const AllocationTab = () => {
 
   return (
     <div>
-      <h2 className="text-xl font-bold">Allocation</h2>
+      <h2 className="text-xl font-bold">Hand out the seats</h2>
       <p className="mt-1 max-w-2xl text-sm text-muted">
         Pick a booking date and run the allocation. The pending and unallocated requests of that date are ranked and
         confirmed in order while seats are left.
@@ -92,7 +92,7 @@ const AllocationTab = () => {
         </div>
       )}
 
-      <h3 className="mt-10 text-lg font-bold">Run history</h3>
+      <h3 className="mt-10 text-lg font-bold">Earlier runs</h3>
       <div className="mt-4">
         <PageState loading={loading} error={error} empty={runs.length === 0} emptyMessage="No allocation has been run yet." onRetry={handleRetry}>
           <AllocationRuns runs={runs} />

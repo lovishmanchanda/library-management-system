@@ -45,7 +45,8 @@ const UsersTab = () => {
 
   return (
     <div>
-      <h2 className="text-xl font-bold">Find a user</h2>
+      <h2 className="text-xl font-bold">Members and their standing</h2>
+      <p className="mt-1 text-sm text-muted">Search a member to see their score, their past requests and to suspend or restore access.</p>
 
       <PageState loading={loading} error={error} onRetry={handleRetry}>
         <div className="mt-4 max-w-md">
