@@ -23,7 +23,15 @@ The live demo may take about 30 seconds to wake up on its first request.
 
 ---
 
+## Live links
+- Frontend (React): https://atlas-room.onrender.com
+- Backend API: https://atlas-room.onrender.com/api
+- Health check: https://atlas-room.onrender.com/api/health
+
+---
+
 ## Table of Contents
+- [Live links](#live-links)
 - [Repository structure](#repository-structure)
 - [How it works](#how-it-works)
 - [1. Accounts and access](#1-accounts-and-access)
